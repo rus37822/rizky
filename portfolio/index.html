@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Ky</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <img src="foto.jpg" alt="Foto Ky" class="avatar">
+    <h1>Ky</h1>
+    <p>Web Developer & UI Designer</p>
+    <a href="#projects" class="btn">Lihat Project</a>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <h2>Tentang Saya</h2>
+    <p>
+      Saya siswa SMK jurusan PPLG yang fokus pada web development,
+      UI modern, dan coding bersih.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills">
+    <h2>Skills</h2>
+
+    <div class="skill"><span>HTML</span><div class="bar html"></div></div>
+    <div class="skill"><span>CSS</span><div class="bar css"></div></div>
+    <div class="skill"><span>JavaScript</span><div class="bar js"></div></div>
+    <div class="skill"><span>C#</span><div class="bar cs"></div></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="card">Portfolio Website</div>
+      <div class="card">UI Design App</div>
+      <div class="card">Mini Game</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Ky • Portfolio Modern
+  </footer>
+
+  <!-- JS (WAJIB sebelum </body>) -->
+  <script>
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+
+</body>
+</html>
